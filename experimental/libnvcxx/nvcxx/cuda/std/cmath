@@ -37,3 +37,25 @@
 #include <nvcxx/cuda/std/cmath.tan.h>
 #include <nvcxx/cuda/std/cmath.tanh.h>
 #include <nvcxx/cuda/std/cmath.trunc.h>
+
+namespace nvcxx::std {
+
+__device__ __host__ inline bool isnan(float x) { return ::isnan(x) != 0; }
+__device__ __host__ inline bool isnan(double x) { return ::isnan(x) != 0; }
+template <class T, class = decltype(static_cast<double>(T{}))>
+__device__ __host__ inline bool isnan(T x) { return ::isnan(static_cast<double>(x)) != 0; }
+
+__device__ __host__ inline bool isinf(float x) { return ::isinf(x) != 0; }
+__device__ __host__ inline bool isinf(double x) { return ::isinf(x) != 0; }
+template <class T, class = decltype(static_cast<double>(T{}))>
+__device__ __host__ inline bool isinf(T x) { return ::isinf(static_cast<double>(x)) != 0; }
+
+__device__ __host__ inline bool isfinite(float x) { return ::isfinite(x) != 0; }
+__device__ __host__ inline bool isfinite(double x) { return ::isfinite(x) != 0; }
+template <class T, class = decltype(static_cast<double>(T{}))>
+__device__ __host__ inline bool isfinite(T x) { return ::isfinite(static_cast<double>(x)) != 0; }
+
+__device__ __host__ inline bool signbit(float x) { return ::signbit(x) != 0; }
+__device__ __host__ inline bool signbit(double x) { return ::signbit(x) != 0; }
+
+}  // namespace nvcxx::std
